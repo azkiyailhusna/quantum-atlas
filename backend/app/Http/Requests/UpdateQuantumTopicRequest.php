@@ -35,6 +35,8 @@ class UpdateQuantumTopicRequest extends FormRequest
             'category' => ['required', 'in:Fundamental,Algorithm,Hardware,Mathematics'],
             'difficulty' => ['required', 'in:Dasar,Menengah,Lanjutan,Ahli'],
             'summary' => ['required', 'string', 'max:220'],
+            'prerequisites' => ['nullable', 'string', 'max:255'],
+            'learning_outcomes' => ['nullable', 'string', 'max:3000'],
             'description' => ['required', 'string', 'max:10000'],
             'equation' => ['nullable', 'string', 'max:1000'],
             'code_example' => ['nullable', 'string', 'max:10000'],
