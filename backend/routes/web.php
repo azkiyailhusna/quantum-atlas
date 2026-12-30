@@ -4,6 +4,7 @@ use App\Http\Controllers\LearningPathController;
 use App\Http\Controllers\QuantumNoteController;
 use App\Http\Controllers\QuantumQuizController;
 use App\Http\Controllers\QuantumTopicController;
+use App\Http\Controllers\QuantumTopicExportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('quantum-topics.index'))->name('home');
@@ -29,6 +30,10 @@ Route::delete('quantum-topics/{quantumTopic}/quizzes/{quiz}', [QuantumQuizContro
     ->name('quantum-topics.quizzes.destroy');
 
 Route::resource('learning-paths', LearningPathController::class)->only(['index', 'show']);
+Route::get('quantum-topics/{quantumTopic}/export', [QuantumTopicExportController::class, 'show'])
+    ->name('quantum-topics.export');
+Route::get('api/quantum-topics', [QuantumTopicExportController::class, 'index'])
+    ->name('api.quantum-topics.index');
 
 Route::get('kiya', function () {
     return view('kiya');
