@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\QuantumNoteController;
+use App\Http\Controllers\QuantumQuizController;
 use App\Http\Controllers\QuantumTopicController;
 use Illuminate\Support\Facades\Route;
 
@@ -19,6 +20,12 @@ Route::post('quantum-topics/{quantumTopic}/notes', [QuantumNoteController::class
     ->name('quantum-topics.notes.store');
 Route::delete('quantum-topics/{quantumTopic}/notes/{note}', [QuantumNoteController::class, 'destroy'])
     ->name('quantum-topics.notes.destroy');
+Route::post('quantum-topics/{quantumTopic}/quizzes', [QuantumQuizController::class, 'store'])
+    ->name('quantum-topics.quizzes.store');
+Route::post('quantum-topics/{quantumTopic}/quizzes/{quiz}/check', [QuantumQuizController::class, 'check'])
+    ->name('quantum-topics.quizzes.check');
+Route::delete('quantum-topics/{quantumTopic}/quizzes/{quiz}', [QuantumQuizController::class, 'destroy'])
+    ->name('quantum-topics.quizzes.destroy');
 
 Route::get('kiya', function () {
     return view('kiya');
