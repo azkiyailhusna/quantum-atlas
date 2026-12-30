@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LearningPathController;
 use App\Http\Controllers\QuantumNoteController;
 use App\Http\Controllers\QuantumQuizController;
 use App\Http\Controllers\QuantumTopicController;
@@ -26,6 +27,8 @@ Route::post('quantum-topics/{quantumTopic}/quizzes/{quiz}/check', [QuantumQuizCo
     ->name('quantum-topics.quizzes.check');
 Route::delete('quantum-topics/{quantumTopic}/quizzes/{quiz}', [QuantumQuizController::class, 'destroy'])
     ->name('quantum-topics.quizzes.destroy');
+
+Route::resource('learning-paths', LearningPathController::class)->only(['index', 'show']);
 
 Route::get('kiya', function () {
     return view('kiya');
