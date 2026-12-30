@@ -10,6 +10,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 Route::resource('quantum-topics', QuantumTopicController::class);
+Route::patch('quantum-topics/{quantumTopic}/bookmark', [QuantumTopicController::class, 'toggleBookmark'])
+    ->name('quantum-topics.bookmark');
+Route::post('quantum-topics/{quantumTopic}/complete', [QuantumTopicController::class, 'markCompleted'])
+    ->name('quantum-topics.complete');
 
 Route::get('kiya', function () {
     return view('kiya');
