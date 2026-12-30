@@ -1,15 +1,17 @@
 # latihan_uts_pws
 
-Struktur proyek:
+# Quantum Atlas
 
-```
-backend/   -> Laravel (app, routes, config, database, public, tests)
-frontend/  -> tampilan & aset (resources/views, css, js), package.json, vite.config.js
-```
+Quantum Atlas adalah aplikasi pembelajaran quantum computing berbasis Laravel dengan fitur pencarian, filter, dan CRUD materi.
 
-## Cara menjalankan
+Materi mencakup konsep dasar, algoritma, hardware, matematika kuantum, sampai topik lanjutan.
 
-Backend:
+## Struktur proyek
+
+- `backend/`: Laravel, database, route, controller, model, dan test.
+- `frontend/`: Blade views, CSS, JavaScript, dan aset Vite.
+
+## Menjalankan aplikasi
 
 ```bash
 cd backend
@@ -17,11 +19,11 @@ composer install
 cp .env.example .env
 php artisan key:generate
 touch database/database.sqlite
-php artisan migrate
+php artisan migrate --seed
 php artisan serve
 ```
 
-Frontend (terminal lain):
+Untuk pengembangan aset frontend:
 
 ```bash
 cd frontend
@@ -29,6 +31,17 @@ npm install
 npm run dev
 ```
 
-Atau jalankan keduanya sekaligus dari folder `backend`: `composer dev`.
+Untuk build produksi:
 
-Untuk build produksi: `cd frontend && npm run build` (hasilnya masuk ke `backend/public/build`).
+```bash
+cd frontend
+npm run build
+```
+
+## Kualitas
+
+```bash
+cd backend
+vendor/bin/pint
+php artisan test
+```
