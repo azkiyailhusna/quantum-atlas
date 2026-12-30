@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\QuantumNoteController;
 use App\Http\Controllers\QuantumTopicController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,10 @@ Route::patch('quantum-topics/{quantumTopic}/bookmark', [QuantumTopicController::
     ->name('quantum-topics.bookmark');
 Route::post('quantum-topics/{quantumTopic}/complete', [QuantumTopicController::class, 'markCompleted'])
     ->name('quantum-topics.complete');
+Route::post('quantum-topics/{quantumTopic}/notes', [QuantumNoteController::class, 'store'])
+    ->name('quantum-topics.notes.store');
+Route::delete('quantum-topics/{quantumTopic}/notes/{note}', [QuantumNoteController::class, 'destroy'])
+    ->name('quantum-topics.notes.destroy');
 
 Route::get('kiya', function () {
     return view('kiya');
