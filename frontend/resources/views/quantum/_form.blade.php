@@ -38,6 +38,16 @@
         <input id="summary" name="summary" class="form-control" value="{{ old('summary', $topic->summary ?? '') }}" required maxlength="220">
         @error('summary')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
     </div>
+    <div class="col-md-6">
+        <label for="prerequisites" class="form-label fw-bold">Prasyarat <span class="text-secondary fw-normal">(opsional)</span></label>
+        <input id="prerequisites" name="prerequisites" class="form-control" value="{{ old('prerequisites', $topic->prerequisites ?? '') }}" maxlength="255" placeholder="Contoh: Aljabar linear, probabilitas dasar">
+        @error('prerequisites')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+    </div>
+    <div class="col-md-6">
+        <label for="learning_outcomes" class="form-label fw-bold">Target capaian <span class="text-secondary fw-normal">(opsional, pisahkan per baris)</span></label>
+        <textarea id="learning_outcomes" name="learning_outcomes" class="form-control" rows="2" maxlength="3000">{{ old('learning_outcomes', $topic->learning_outcomes ?? '') }}</textarea>
+        @error('learning_outcomes')<div class="text-danger small mt-1">{{ $message }}</div>@enderror
+    </div>
     <div class="col-12">
         <label for="description" class="form-label fw-bold">Penjelasan</label>
         <textarea id="description" name="description" class="form-control" rows="8" required maxlength="10000">{{ old('description', $topic->description ?? '') }}</textarea>
