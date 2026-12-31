@@ -74,3 +74,44 @@ test('a quantum topic can be updated and deleted', function () {
 
     $this->assertDatabaseMissing('quantum_topics', ['slug' => 'original-topic']);
 });
+
+test('a quantum topic can be bookmarked, completed, and filtered by sort', function () {
+    $popular = QuantumTopic::factory()->create([
+        'title' => 'Quantum Phase Estimation',
+        'views_count' => 120,
+        'completion_count' => 0,
+        'estimated_minutes' => 60,
+        'is_bookmarked' => false,
+    ]);
+
+    $short = QuantumTopic::factory()->create([
+        'title' => 'Bloch Sphere Basics',
+        'views_count' => 10,
+        'estimated_minutes' => 10,
+        'is_bookmarked' => false,
+    ]);
+
+    $this->patch(route('quantum-topics.bookmark', $popular))
+        ->assertRedirect();
+
+    expect($popular->fresh()->is_bookmarked)->toBeTrue();
+
+    $this->post(route('quantum-topics.complete', $popular))
+        ->assertRedirect();
+
+    expect($popular->fresh()->completion_count)->toBe(1);
+
+    $this->get(route('quantum-topics.show', $short))
+        ->assertOk();
+
+    expect($short->fresh()->views_count)->toBe(11);
+
+    $this->get(route('quantum-topics.index', ['bookmarked' => 1]))
+        ->assertOk()
+        ->assertSee('Quantum Phase Estimation')
+        ->assertDontSee('Bloch Sphere Basics');
+
+    $this->get(route('quantum-topics.index', ['sort' => 'shortest']))
+        ->assertOk()
+        ->assertSeeInOrder(['Bloch Sphere Basics', 'Quantum Phase Estimation']);
+});
