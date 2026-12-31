@@ -2,9 +2,16 @@
 
 # Quantum Atlas
 
-Quantum Atlas adalah aplikasi pembelajaran quantum computing berbasis Laravel dengan fitur pencarian, filter, dan CRUD materi.
+Quantum Atlas adalah aplikasi pembelajaran quantum computing berbasis Laravel dengan fitur pencarian, filter, jalur belajar terstruktur, kuis latihan, catatan belajar, dan CRUD materi.
 
 Materi mencakup konsep dasar, algoritma, hardware, matematika kuantum, sampai topik lanjutan.
+
+## Fitur utama
+
+- **Katalog & Filter Materi**: Pencarian kata kunci, filter kategori/tingkat kesulitan, filter materi tersimpan, serta pengurutan (`latest`, `popular`, `shortest`).
+- **Jalur Belajar (`/learning-paths`)**: Kurikulum berurutan dengan estimasi total waktu belajar.
+- **Latihan & Catatan**: Kuis pilihan ganda per materi lengkap dengan umpan balik jawaban dan catatan belajar kolaboratif.
+- **Progres & Ekspor**: Penanda selesai, bookmark materi, penghitung kunjungan, ekspor JSON per materi (`/quantum-topics/{slug}/export`), dan endpoint ringkasan `/api/quantum-topics`.
 
 ## Struktur proyek
 
