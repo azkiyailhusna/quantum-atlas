@@ -44,8 +44,9 @@
                 <span class="brand-name">Quantum Atlas</span>
             </a>
             <nav class="d-flex align-items-center gap-1">
-                <a class="nav-link-custom {{ request()->routeIs('quantum-topics.*') ? 'active' : '' }}" href="{{ route('quantum-topics.index') }}">Materi</a>
-                <a class="nav-link-custom d-none d-md-inline" href="{{ route('quantum-topics.create') }}">Tambah</a>
+                <a class="nav-link-custom {{ request()->routeIs('quantum-topics.index', 'quantum-topics.show', 'quantum-topics.edit') ? 'active' : '' }}" href="{{ route('quantum-topics.index') }}">Materi</a>
+                <a class="nav-link-custom {{ request()->routeIs('learning-paths.*') ? 'active' : '' }}" href="{{ route('learning-paths.index') }}">Jalur Belajar</a>
+                <a class="nav-link-custom {{ request()->routeIs('quantum-topics.create') ? 'active' : '' }} d-none d-md-inline" href="{{ route('quantum-topics.create') }}">Tambah</a>
             </nav>
         </div>
     </header>

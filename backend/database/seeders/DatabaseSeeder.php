@@ -15,7 +15,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call(QuantumTopicSeeder::class);
+        $this->call([
+            QuantumTopicSeeder::class,
+            LearningPathSeeder::class,
+        ]);
 
         // User::factory(10)->create();
 
